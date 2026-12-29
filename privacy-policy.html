@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalKeep — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f7f9f8;
+      --card: #ffffff;
+      --text: #1b2220;
+      --muted: #54635e;
+      --accent: #1b6b52;
+      --accent-soft: #e6f3ee;
+      --border: #dce5e1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111614;
+        --card: #1a211e;
+        --text: #eef3f1;
+        --muted: #a4b5af;
+        --accent: #52c49c;
+        --accent-soft: #1b322a;
+        --border: #2a3631;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 56px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .summary-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 18px 0 24px;
+    }
+    code {
+      background: rgba(127, 127, 127, 0.14);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">100% Offline &bull; Zero Cloud &bull; Zero Ads</span>
+    <h1>Privacy Policy for LocalKeep</h1>
+    <p class="meta">
+      <strong>Developer:</strong> Deecabi &nbsp;|&nbsp;
+      <strong>App:</strong> LocalKeep (<code>com.localkeep.app</code>) &nbsp;|&nbsp;
+      <strong>Effective Date:</strong> December 2026
+    </p>
+
+    <div class="summary-box">
+      <strong>Plain-English Summary:</strong> LocalKeep is a 100% offline, local-only personal notes, spreadsheets, and encrypted vault app. LocalKeep does <strong>not</strong> request Android's <code>INTERNET</code> permission, does <strong>not</strong> contain ads or analytics, and does <strong>not</strong> collect, transmit, or share any personal data whatsoever.
+    </div>
+
+    <h2>1. Information We Collect</h2>
+    <p><strong>None.</strong> LocalKeep does not collect, store on external servers, sell, or share any personal information, usage telemetry, crash logs, advertising identifiers, or note contents.</p>
+    <ul>
+      <li>No user accounts are registered on any remote server.</li>
+      <li>No third-party analytics, tracking SDKs, or advertising SDKs are included in the app.</li>
+      <li>The Android app does not declare the <code>android.permission.INTERNET</code> permission and is technically unable to transmit data over the internet.</li>
+    </ul>
+
+    <h2>2. Local Storage &amp; On-Device Encryption</h2>
+    <p>All notes, checklists, spreadsheets, charts, handwriting sketches, photos, voice recordings, video clips, password vault entries, and reminder schedules are stored <strong>exclusively on your own device</strong> inside an AES-256-GCM encrypted <code>.vault</code> container protected by your Master Password (PBKDF2-HMAC-SHA256) and optional per-note 2-Factor MFA (Offline TOTP Authenticator App / Biometrics).</p>
+    <p>Temporary working files (such as camera captures, audio/video playback buffers, and decrypted session caches) are stored in app-private temporary storage and securely overwritten and deleted when no longer needed or when you lock the vault.</p>
+
+    <h2>3. Device Permissions &amp; Why They Are Used</h2>
+    <p>LocalKeep requests only minimal, optional on-device permissions strictly for local features you initiate:</p>
+    <ul>
+      <li><strong>Biometric Hardware (<code>USE_BIOMETRIC</code>):</strong> Used solely for optional local Fingerprint / Face unlock backed by your device's hardware Keystore / Keychain. Biometric data never leaves your device's secure enclave.</li>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Requested on demand only when you choose to record a voice memo or audio reminder note. Audio recordings are stored locally in your encrypted vault and processed strictly on-device.</li>
+      <li><strong>Notifications &amp; Exact Alarms (<code>POST_NOTIFICATIONS</code>, <code>USE_EXACT_ALARM</code> / <code>SCHEDULE_EXACT_ALARM</code>):</strong> Used solely to deliver local on-device reminder notifications at the exact times you schedule for notes labeled <em>Reminder</em>. Encrypted note contents are never exposed on the lock screen.</li>
+      <li><strong>Photos, Camera &amp; Files:</strong> LocalKeep uses your operating system's privacy-preserving Photo Picker, Camera intent, and Document Picker—so the app only receives the specific images, videos, Excel (<code>.xlsx</code>), CSV, audio ringtone, <code>.lknote</code>, or <code>.vault</code> files that you explicitly choose.</li>
+    </ul>
+
+    <h2>4. User-Initiated Sharing &amp; Backups</h2>
+    <p>If you explicitly choose to export an encrypted <code>.vault</code> backup or share a note (as plain text or a <code>.lknote</code> pack) via another app installed on your device (such as WhatsApp, WeChat, Messages, or Email), that transfer is initiated and controlled solely by you through your chosen app and is governed by that app's privacy policy.</p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>Because LocalKeep stores zero data on any server, you have complete control over your data at all times. You may permanently delete individual notes, empty the Trash, delete a local account, or uninstall LocalKeep from your device to remove all local app data immediately.</p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>LocalKeep does not knowingly collect any personal information from anyone, including children under the age of 13, because the app collects no personal data at all.</p>
+
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>If LocalKeep's privacy practices ever change in a future release, this page will be updated with a revised effective date prior to release.</p>
+
+    <h2>8. Contact</h2>
+    <p>If you have any questions about this Privacy Policy or LocalKeep, please contact the developer (<strong>Deecabi</strong>) via the developer contact email listed on the Google Play Store app page.</p>
+
+    <footer>
+      &copy; 2026 Deecabi &mdash; LocalKeep. 100% Free &amp; Offline.
+    </footer>
+  </main>
+</body>
+</html>
